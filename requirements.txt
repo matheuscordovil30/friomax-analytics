@@ -1,0 +1,7 @@
+# Aplicação Streamlit
+streamlit>=1.50
+plotly>=5.20
+pandas>=2.0
+# Pipeline (previsão, validação e carga no PostgreSQL)
+numpy>=1.26
+psycopg2-binary>=2.9

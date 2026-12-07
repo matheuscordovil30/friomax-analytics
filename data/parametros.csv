@@ -1,0 +1,17 @@
+chave,valor,descricao
+data_referencia,2026-12-01,Data de referência (dados fechados em 30/11/2026)
+janela_atual_ini,2026-09-01,Início da janela atual de giro
+janela_atual_fim,2026-11-30,Fim da janela atual de giro
+janela_ant_ini,2025-09-01,Início da janela do ano anterior
+janela_ant_fim,2025-11-30,Fim da janela do ano anterior
+fator_conservador,0.90,Haircut na demanda prevista para a análise de vencimento
+amortecimento_tendencia,0.5,Fração da variação anual projetada
+clip_tendencia,0.5,Limite (+/-) da variação anual usada na tendência
+limite_tendencia_alta,0.10,Variação >= este valor = CRESCIMENTO
+limite_tendencia_queda,-0.10,Variação <= este valor = QUEDA
+cobertura_max_dias,90,Cobertura acima disso = excesso de capital parado
+crit_valor_min,1000,CRÍTICO: valor em risco de vencimento mínimo (R$)
+crit_pct_min,0.25,CRÍTICO: % mínimo do estoque que deve vencer
+atencao_queda_yoy,-0.20,ATENÇÃO: queda de giro >= 20% vs ano anterior
+cobertura_alvo_max_dias,30,Dias de cobertura-alvo na compra (limitado a 40% da validade)
+horizonte_dias,420,Horizonte diário da previsão

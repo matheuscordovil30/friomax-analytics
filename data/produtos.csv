@@ -1,0 +1,41 @@
+id_produto,sku,nome_produto,categoria,subcategoria,marca,unidade_medida,custo_unitario,preco_venda,estoque_minimo,prazo_validade_medio_dias,status_produto,prazo_reposicao_dias
+1,FMX-FRI-001,Presunto Cozido Fatiado 200g,Frios e Embutidos,Presunto,Campo Verde,UN,7.2,11.9,28,40,Ativo,3
+2,FMX-FRI-002,Mortadela Defumada 500g,Frios e Embutidos,Mortadela,Campo Verde,UN,9.8,15.5,18,60,Ativo,4
+3,FMX-FRI-003,Salame Italiano Fatiado 100g,Frios e Embutidos,Salame,Serra Azul,UN,8.5,14.9,12,120,Ativo,5
+4,FMX-FRI-004,Peito de Peru Defumado 200g,Frios e Embutidos,Peito de Peru,Serra Azul,UN,11.4,18.9,16,35,Ativo,4
+5,FMX-FRI-005,Linguiça Toscana 1kg,Frios e Embutidos,Linguiça,Campo Verde,UN,16.0,26.9,20,30,Ativo,3
+6,FMX-FRI-006,Bacon em Cubos 250g,Frios e Embutidos,Bacon,Serra Azul,UN,8.9,14.5,10,90,Ativo,5
+7,FMX-QUE-007,Queijo Mussarela Fatiado 150g,Queijos,Mussarela,Vale Fresco,UN,8.6,13.9,32,45,Ativo,3
+8,FMX-QUE-008,Queijo Prato Fatiado 150g,Queijos,Prato,Vale Fresco,UN,9.1,14.5,20,45,Ativo,3
+9,FMX-QUE-009,Queijo Minas Frescal 500g,Queijos,Minas,Fazenda Alvorada,UN,14.5,23.9,16,21,Ativo,2
+10,FMX-QUE-010,Queijo Parmesão Ralado 100g,Queijos,Parmesão,Fazenda Alvorada,UN,7.8,13.5,14,150,Ativo,5
+11,FMX-QUE-011,Queijo Provolone Peça 1kg,Queijos,Provolone,Vale Fresco,UN,38.0,59.9,4,90,Em descontinuação,6
+12,FMX-QUE-012,Requeijão Cremoso 220g,Queijos,Requeijão,Fazenda Alvorada,UN,5.2,8.9,28,60,Ativo,3
+13,FMX-QUE-013,Cream Cheese 150g,Queijos,Cream Cheese,Vale Fresco,UN,6.4,10.9,12,60,Ativo,4
+14,FMX-IOG-014,Iogurte Natural 170g,Iogurtes e Laticínios,Iogurte,Lácteo Vida,UN,1.7,3.2,80,25,Ativo,2
+15,FMX-IOG-015,Iogurte Grego Morango 100g,Iogurtes e Laticínios,Iogurte,Lácteo Vida,UN,2.6,4.9,44,28,Ativo,2
+16,FMX-IOG-016,Leite Fermentado 480g,Iogurtes e Laticínios,Fermentados,Lácteo Vida,UN,4.1,7.2,24,30,Ativo,3
+17,FMX-IOG-017,Manteiga com Sal 200g,Iogurtes e Laticínios,Manteiga,Lácteo Vida,UN,8.2,13.9,24,90,Ativo,4
+18,FMX-IOG-018,Nata Fresca 300g,Iogurtes e Laticínios,Nata,Lácteo Vida,UN,5.9,9.9,10,20,Em descontinuação,2
+19,FMX-IOG-019,Iogurte Integral Garrafa 900g,Iogurtes e Laticínios,Iogurte,Lácteo Vida,UN,4.8,8.5,36,30,Ativo,3
+20,FMX-CAR-020,Hambúrguer Bovino 672g,Carnes Congeladas,Bovinos,Boi Dourado,UN,17.5,28.9,28,240,Ativo,7
+21,FMX-CAR-021,Peito de Frango Congelado 1kg,Carnes Congeladas,Aves,Aves Reais,UN,11.0,17.9,60,180,Ativo,5
+22,FMX-CAR-022,Coxa e Sobrecoxa 1kg,Carnes Congeladas,Aves,Aves Reais,UN,8.2,13.5,36,180,Ativo,5
+23,FMX-CAR-023,Carne Moída Bovina 500g,Carnes Congeladas,Bovinos,Boi Dourado,UN,14.8,24.9,24,150,Ativo,5
+24,FMX-CAR-024,Costela Suína 1kg,Carnes Congeladas,Suínos,Porco Nobre,UN,18.5,31.9,10,210,Em descontinuação,7
+25,FMX-CAR-025,Picanha Bovina Fatiada 1kg,Carnes Congeladas,Bovinos,Boi Dourado,UN,58.0,89.9,8,240,Ativo,7
+26,FMX-CAR-026,Linguiça Suína Congelada 500g,Carnes Congeladas,Suínos,Porco Nobre,UN,9.4,15.9,16,180,Ativo,5
+27,FMX-PES-027,Filé de Tilápia 800g,Pescados Congelados,Peixes,Mar Fino,UN,24.0,39.9,20,270,Ativo,6
+28,FMX-PES-028,Camarão Cinza 400g,Pescados Congelados,Frutos do Mar,Mar Fino,UN,29.0,47.9,12,300,Ativo,7
+29,FMX-PES-029,Salmão Posta 500g,Pescados Congelados,Peixes,Costa Azul,UN,36.0,59.9,8,120,Ativo,7
+30,FMX-PES-030,Merluza Filé 1kg,Pescados Congelados,Peixes,Costa Azul,UN,19.5,32.9,14,270,Ativo,6
+31,FMX-PES-031,Bacalhau Dessalgado Congelado 500g,Pescados Congelados,Peixes,Costa Azul,UN,33.0,54.9,6,240,Em descontinuação,8
+32,FMX-PES-032,Empanado de Peixe 300g,Pescados Congelados,Empanados,Mar Fino,UN,7.9,13.5,22,240,Ativo,5
+33,FMX-VEG-033,Mix de Legumes 400g,Vegetais Congelados,Legumes,Horta Gelada,UN,3.9,6.9,32,300,Ativo,4
+34,FMX-VEG-034,Brócolis Congelado 300g,Vegetais Congelados,Legumes,Horta Gelada,UN,4.6,8.2,18,300,Ativo,4
+35,FMX-VEG-035,Batata Palito Pré-Frita 1kg,Vegetais Congelados,Batatas,Horta Gelada,UN,9.5,15.9,40,270,Ativo,4
+36,FMX-VEG-036,Milho Verde Congelado 300g,Vegetais Congelados,Legumes,Horta Gelada,UN,3.6,6.5,16,300,Ativo,4
+37,FMX-VEG-037,Espinafre Congelado 300g,Vegetais Congelados,Folhosos,Horta Gelada,UN,3.8,6.9,8,270,Em descontinuação,4
+38,FMX-REF-038,Massa Fresca Lasanha 500g,Alimentos Refrigerados,Massas,Massa Viva,UN,8.7,14.9,16,30,Ativo,3
+39,FMX-REF-039,Pizza Pré-Assada Refrigerada 460g,Alimentos Refrigerados,Pizzas,Massa Viva,UN,11.0,18.9,12,35,Ativo,3
+40,FMX-REF-040,Salada Higienizada 200g,Alimentos Refrigerados,Saladas,Verde Fresco,UN,3.5,6.5,28,12,Ativo,2

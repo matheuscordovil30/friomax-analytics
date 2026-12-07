@@ -1,0 +1,471 @@
+id_perda,id_produto,id_lote,id_loja,data_ocorrencia,quantidade_perdida,motivo_perda,valor_financeiro_perda
+1,16,48,3,2024-12-01,3,Quebra da cadeia de frio,11.01
+2,39,116,2,2024-12-02,2,Embalagem danificada,19.86
+3,14,42,3,2024-12-06,6,Quebra da cadeia de frio,9.18
+4,40,118,1,2024-12-11,66,Vencimento,206.58
+5,40,119,2,2024-12-11,41,Vencimento,129.15
+6,40,120,3,2024-12-11,31,Vencimento,97.03
+7,9,197,1,2024-12-16,1,Quebra da cadeia de frio,12.95
+8,18,183,2,2024-12-20,1,Embalagem danificada,5.28
+9,11,264,1,2024-12-21,1,Embalagem danificada,34.18
+10,40,194,3,2024-12-24,5,Vencimento,15.65
+11,32,282,1,2024-12-27,1,Quebra da cadeia de frio,7.17
+12,7,339,1,2024-12-28,6,Embalagem danificada,46.8
+13,12,302,2,2024-12-29,1,Avaria no transporte,4.65
+14,38,354,3,2024-12-29,1,Embalagem danificada,7.89
+15,40,272,2,2024-12-29,27,Vencimento,85.05
+16,24,380,3,2025-01-02,1,Avaria no transporte,16.7
+17,16,411,1,2025-01-04,4,Avaria no transporte,14.72
+18,40,323,1,2025-01-04,40,Vencimento,126.0
+19,32,436,2,2025-01-06,1,Embalagem danificada,7.14
+20,15,468,1,2025-01-08,7,Embalagem danificada,16.38
+21,6,424,3,2025-01-09,1,Embalagem danificada,8.02
+22,13,442,2,2025-01-10,1,Embalagem danificada,5.82
+23,40,457,2,2025-01-14,3,Vencimento,9.48
+24,37,549,2,2025-01-16,1,Quebra da cadeia de frio,3.47
+25,37,520,1,2025-01-18,1,Quebra da cadeia de frio,3.44
+26,40,494,1,2025-01-18,10,Vencimento,31.5
+27,40,508,3,2025-01-20,13,Vencimento,40.95
+28,1,550,2,2025-01-23,1,Avaria no transporte,6.56
+29,15,709,2,2025-01-31,3,Quebra da cadeia de frio,7.14
+30,38,674,1,2025-01-31,2,Quebra da cadeia de frio,15.7
+31,30,697,2,2025-02-01,1,Quebra da cadeia de frio,17.51
+32,40,644,1,2025-02-02,9,Vencimento,28.44
+33,40,653,3,2025-02-04,19,Vencimento,60.8
+34,3,730,1,2025-02-08,1,Avaria no transporte,7.78
+35,28,683,3,2025-02-10,1,Quebra da cadeia de frio,26.55
+36,40,722,2,2025-02-10,3,Vencimento,9.57
+37,8,806,2,2025-02-12,2,Avaria no transporte,16.46
+38,17,792,2,2025-02-12,4,Quebra da cadeia de frio,29.76
+39,29,712,1,2025-02-13,1,Embalagem danificada,32.4
+40,40,774,1,2025-02-16,2,Vencimento,6.4
+41,37,799,1,2025-02-18,1,Avaria no transporte,3.46
+42,5,880,3,2025-02-19,1,Quebra da cadeia de frio,14.6
+43,10,848,2,2025-02-19,1,Quebra da cadeia de frio,7.09
+44,5,890,1,2025-02-22,3,Quebra da cadeia de frio,43.62
+45,27,947,1,2025-02-24,3,Avaria no transporte,65.31
+46,33,854,3,2025-02-24,1,Avaria no transporte,3.57
+47,12,907,3,2025-02-25,2,Avaria no transporte,9.5
+48,35,967,1,2025-02-25,10,Avaria no transporte,86.6
+49,40,870,2,2025-02-25,13,Vencimento,41.86
+50,10,997,3,2025-03-03,1,Avaria no transporte,7.07
+51,16,1021,2,2025-03-07,2,Avaria no transporte,7.46
+52,26,1012,3,2025-03-09,1,Avaria no transporte,8.59
+53,36,971,3,2025-03-09,1,Embalagem danificada,3.27
+54,2,1039,2,2025-03-11,1,Quebra da cadeia de frio,8.97
+55,19,1105,2,2025-03-17,1,Embalagem danificada,4.39
+56,23,1085,1,2025-03-17,1,Avaria no transporte,13.57
+57,38,1144,2,2025-03-18,2,Avaria no transporte,16.04
+58,1,1101,3,2025-03-21,1,Avaria no transporte,6.51
+59,6,1119,3,2025-03-21,1,Quebra da cadeia de frio,8.17
+60,40,1146,3,2025-03-24,11,Vencimento,35.09
+61,14,1229,2,2025-03-25,9,Embalagem danificada,14.13
+62,4,1210,3,2025-03-27,1,Quebra da cadeia de frio,10.4
+63,12,1184,2,2025-03-30,1,Avaria no transporte,4.79
+64,40,1198,1,2025-03-30,11,Vencimento,35.09
+65,40,1218,3,2025-03-31,10,Vencimento,31.8
+66,10,1289,1,2025-04-03,2,Avaria no transporte,14.14
+67,29,1359,2,2025-04-04,2,Quebra da cadeia de frio,66.42
+68,12,1324,1,2025-04-06,3,Avaria no transporte,14.31
+69,18,1203,3,2025-04-06,2,Vencimento,10.8
+70,40,1274,1,2025-04-06,9,Vencimento,28.71
+71,17,1278,1,2025-04-08,1,Avaria no transporte,7.56
+72,27,1448,2,2025-04-13,5,Avaria no transporte,110.6
+73,28,1261,1,2025-04-13,1,Embalagem danificada,26.33
+74,40,1354,1,2025-04-13,21,Vencimento,67.2
+75,11,1454,2,2025-04-14,1,Embalagem danificada,34.94
+76,27,1448,2,2025-04-14,3,Avaria no transporte,66.36
+77,2,1383,2,2025-04-15,1,Quebra da cadeia de frio,9.03
+78,15,1444,1,2025-04-15,5,Quebra da cadeia de frio,11.9
+79,27,1437,1,2025-04-16,4,Quebra da cadeia de frio,87.24
+80,35,1399,1,2025-04-16,1,Embalagem danificada,8.65
+81,37,1509,1,2025-04-19,1,Avaria no transporte,3.48
+82,40,1412,1,2025-04-20,10,Vencimento,31.9
+83,39,1536,1,2025-04-21,3,Avaria no transporte,30.45
+84,40,1428,3,2025-04-22,5,Vencimento,16.15
+85,40,1500,1,2025-04-26,1,Embalagem danificada,3.23
+86,7,1522,3,2025-04-28,1,Embalagem danificada,7.89
+87,40,1500,1,2025-04-28,2,Vencimento,6.46
+88,40,1511,2,2025-04-28,14,Vencimento,44.66
+89,40,1512,3,2025-04-28,39,Vencimento,125.19
+90,25,1542,1,2025-04-29,1,Avaria no transporte,53.53
+91,40,1564,1,2025-05-04,13,Vencimento,42.12
+92,2,1670,2,2025-05-09,1,Avaria no transporte,9.02
+93,22,1729,2,2025-05-11,8,Quebra da cadeia de frio,59.92
+94,40,1635,2,2025-05-12,34,Vencimento,109.48
+95,33,1662,1,2025-05-14,2,Avaria no transporte,7.24
+96,40,1652,3,2025-05-14,35,Vencimento,113.05
+97,8,1711,1,2025-05-15,1,Avaria no transporte,8.44
+98,4,1772,3,2025-05-17,1,Quebra da cadeia de frio,10.41
+99,40,1693,1,2025-05-17,49,Vencimento,158.76
+100,35,1814,1,2025-05-19,4,Avaria no transporte,35.24
+101,8,1786,2,2025-05-22,1,Embalagem danificada,8.45
+102,3,1806,3,2025-05-23,1,Embalagem danificada,7.78
+103,34,1895,3,2025-05-26,2,Avaria no transporte,8.48
+104,40,1770,2,2025-05-26,22,Vencimento,71.72
+105,19,1867,1,2025-05-27,7,Avaria no transporte,31.22
+106,22,1868,3,2025-05-27,3,Avaria no transporte,22.71
+107,40,1796,3,2025-05-27,3,Vencimento,9.75
+108,22,1914,1,2025-05-28,7,Embalagem danificada,53.48
+109,15,1818,3,2025-05-29,1,Embalagem danificada,2.4
+110,16,1887,3,2025-05-30,1,Embalagem danificada,3.82
+111,12,1885,2,2025-05-31,2,Embalagem danificada,9.62
+112,40,1850,1,2025-06-01,25,Vencimento,80.25
+113,21,1888,2,2025-06-05,1,Avaria no transporte,10.2
+114,38,1995,2,2025-06-06,4,Embalagem danificada,31.92
+115,28,1955,3,2025-06-08,1,Avaria no transporte,27.05
+116,19,1952,2,2025-06-09,4,Avaria no transporte,17.84
+117,25,1981,1,2025-06-09,1,Embalagem danificada,53.07
+118,34,1971,3,2025-06-09,1,Embalagem danificada,4.27
+119,40,1930,2,2025-06-09,18,Vencimento,58.14
+120,40,1937,3,2025-06-10,20,Vencimento,65.0
+121,24,1953,3,2025-06-11,1,Avaria no transporte,17.23
+122,34,2009,1,2025-06-11,2,Avaria no transporte,8.58
+123,15,1977,2,2025-06-12,3,Embalagem danificada,7.17
+124,18,2002,1,2025-06-12,1,Avaria no transporte,5.48
+125,29,2006,2,2025-06-13,1,Avaria no transporte,33.17
+126,40,1996,1,2025-06-15,10,Vencimento,32.6
+127,4,2075,2,2025-06-20,1,Avaria no transporte,10.6
+128,1,2058,1,2025-06-21,1,Embalagem danificada,6.69
+129,29,2006,2,2025-06-21,1,Embalagem danificada,33.17
+130,35,2067,2,2025-06-21,2,Quebra da cadeia de frio,17.72
+131,3,2156,2,2025-06-23,1,Embalagem danificada,7.81
+132,15,2083,1,2025-06-23,1,Embalagem danificada,2.39
+133,40,2141,1,2025-06-24,2,Embalagem danificada,6.5
+134,40,2080,3,2025-06-24,3,Vencimento,9.66
+135,10,2145,1,2025-06-26,1,Embalagem danificada,7.19
+136,17,2216,1,2025-06-26,3,Embalagem danificada,22.92
+137,3,2156,2,2025-06-29,1,Quebra da cadeia de frio,7.81
+138,18,2174,2,2025-07-01,1,Embalagem danificada,5.5
+139,32,2202,3,2025-07-02,2,Avaria no transporte,14.7
+140,1,2252,2,2025-07-05,4,Quebra da cadeia de frio,26.64
+141,11,2187,2,2025-07-05,1,Quebra da cadeia de frio,35.43
+142,33,2129,3,2025-07-06,1,Quebra da cadeia de frio,3.62
+143,10,2290,1,2025-07-07,2,Embalagem danificada,14.6
+144,26,2308,2,2025-07-07,1,Embalagem danificada,8.68
+145,36,2269,1,2025-07-08,2,Quebra da cadeia de frio,6.68
+146,40,2271,1,2025-07-12,10,Vencimento,32.5
+147,10,2360,2,2025-07-13,1,Embalagem danificada,7.27
+148,32,2202,3,2025-07-13,1,Embalagem danificada,7.35
+149,24,2280,1,2025-07-14,1,Avaria no transporte,17.01
+150,8,2303,2,2025-07-16,1,Embalagem danificada,8.46
+151,27,2377,1,2025-07-19,1,Embalagem danificada,22.41
+152,7,2475,3,2025-07-22,2,Quebra da cadeia de frio,15.92
+153,6,2449,2,2025-07-23,1,Avaria no transporte,8.33
+154,13,2488,3,2025-07-26,1,Avaria no transporte,5.92
+155,14,2476,1,2025-07-26,5,Avaria no transporte,8.0
+156,22,2453,3,2025-07-27,1,Embalagem danificada,7.62
+157,8,2450,2,2025-07-29,1,Embalagem danificada,8.42
+158,12,2547,1,2025-07-31,7,Quebra da cadeia de frio,34.16
+159,16,2557,1,2025-08-01,3,Quebra da cadeia de frio,11.52
+160,10,2583,1,2025-08-06,2,Embalagem danificada,14.48
+161,22,2648,1,2025-08-06,9,Avaria no transporte,68.31
+162,9,2652,2,2025-08-08,2,Embalagem danificada,27.08
+163,14,2638,3,2025-08-08,6,Embalagem danificada,9.48
+164,40,2569,1,2025-08-09,29,Vencimento,95.12
+165,34,2590,1,2025-08-11,1,Embalagem danificada,4.29
+166,14,2638,3,2025-08-12,4,Quebra da cadeia de frio,6.32
+167,13,2711,2,2025-08-15,2,Avaria no transporte,11.94
+168,20,2646,1,2025-08-15,2,Embalagem danificada,32.8
+169,32,2747,1,2025-08-17,3,Avaria no transporte,22.11
+170,40,2656,2,2025-08-17,17,Vencimento,55.59
+171,39,2768,1,2025-08-20,1,Embalagem danificada,10.34
+172,14,2712,3,2025-08-21,2,Avaria no transporte,3.18
+173,29,2793,2,2025-08-21,1,Embalagem danificada,33.78
+174,3,2698,3,2025-08-24,1,Embalagem danificada,8.0
+175,22,2811,2,2025-08-24,2,Quebra da cadeia de frio,15.48
+176,40,2716,1,2025-08-24,1,Vencimento,3.24
+177,9,2789,2,2025-08-26,1,Quebra da cadeia de frio,13.6
+178,21,2823,3,2025-08-27,2,Embalagem danificada,20.56
+179,16,2772,3,2025-08-29,1,Embalagem danificada,3.85
+180,2,2836,2,2025-08-30,1,Embalagem danificada,9.26
+181,5,2826,1,2025-08-30,2,Embalagem danificada,30.22
+182,40,2797,2,2025-08-31,23,Vencimento,75.67
+183,40,2796,1,2025-09-01,16,Vencimento,52.96
+184,6,2847,3,2025-09-02,1,Avaria no transporte,8.32
+185,20,2932,3,2025-09-04,4,Quebra da cadeia de frio,65.12
+186,12,2828,3,2025-09-07,1,Avaria no transporte,4.83
+187,18,2878,1,2025-09-08,1,Embalagem danificada,5.56
+188,28,2935,1,2025-09-08,1,Avaria no transporte,26.98
+189,34,2885,1,2025-09-08,1,Avaria no transporte,4.31
+190,13,2931,2,2025-09-09,1,Avaria no transporte,5.95
+191,40,2888,3,2025-09-09,6,Vencimento,19.5
+192,5,2967,2,2025-09-10,2,Quebra da cadeia de frio,30.3
+193,2,2889,3,2025-09-11,1,Quebra da cadeia de frio,9.12
+194,18,2954,3,2025-09-11,1,Embalagem danificada,5.52
+195,40,2938,1,2025-09-13,87,Vencimento,284.49
+196,2,3031,3,2025-09-14,1,Embalagem danificada,9.11
+197,5,3041,3,2025-09-14,1,Avaria no transporte,14.88
+198,11,3013,1,2025-09-15,1,Quebra da cadeia de frio,35.86
+199,40,2948,2,2025-09-15,37,Vencimento,120.99
+200,40,2957,3,2025-09-15,32,Vencimento,105.6
+201,16,3059,2,2025-09-16,2,Quebra da cadeia de frio,7.64
+202,34,3037,1,2025-09-17,1,Avaria no transporte,4.34
+203,3,3055,3,2025-09-20,1,Avaria no transporte,7.91
+204,6,3042,1,2025-09-20,1,Embalagem danificada,8.35
+205,9,3077,3,2025-09-23,1,Avaria no transporte,13.74
+206,31,3095,3,2025-09-24,1,Quebra da cadeia de frio,31.06
+207,40,3085,1,2025-09-27,46,Vencimento,151.34
+208,40,3097,2,2025-09-29,6,Vencimento,19.86
+209,40,3109,3,2025-09-30,13,Vencimento,43.16
+210,18,3180,2,2025-10-05,1,Avaria no transporte,5.5
+211,32,3124,3,2025-10-06,1,Embalagem danificada,7.45
+212,16,3213,1,2025-10-07,2,Embalagem danificada,7.72
+213,24,3261,3,2025-10-09,1,Avaria no transporte,17.27
+214,11,3257,3,2025-10-11,1,Avaria no transporte,35.68
+215,40,3225,1,2025-10-11,37,Vencimento,121.36
+216,40,3242,2,2025-10-13,35,Vencimento,115.85
+217,40,3254,3,2025-10-15,15,Vencimento,49.95
+218,21,3332,3,2025-10-19,4,Embalagem danificada,41.08
+219,32,3443,2,2025-10-23,2,Quebra da cadeia de frio,14.94
+220,4,3446,3,2025-10-28,1,Avaria no transporte,10.68
+221,18,3381,3,2025-10-28,1,Quebra da cadeia de frio,5.53
+222,39,3417,1,2025-10-29,1,Embalagem danificada,10.39
+223,34,3407,2,2025-10-31,1,Embalagem danificada,4.35
+224,38,3453,3,2025-10-31,1,Avaria no transporte,8.28
+225,23,3477,1,2025-11-03,1,Avaria no transporte,14.02
+226,34,3451,1,2025-11-03,1,Embalagem danificada,4.36
+227,28,3490,3,2025-11-05,1,Quebra da cadeia de frio,27.57
+228,33,3551,1,2025-11-05,5,Avaria no transporte,18.5
+229,37,3575,2,2025-11-05,1,Avaria no transporte,3.59
+230,40,3524,2,2025-11-09,9,Vencimento,29.7
+231,18,3749,1,2025-11-24,2,Quebra da cadeia de frio,11.26
+232,40,3680,3,2025-11-24,14,Vencimento,46.76
+233,9,3727,2,2025-11-26,2,Avaria no transporte,27.42
+234,2,3791,2,2025-11-27,3,Quebra da cadeia de frio,28.11
+235,40,3826,2,2025-11-28,3,Avaria no transporte,9.9
+236,29,3830,2,2025-11-29,1,Embalagem danificada,34.4
+237,39,3884,1,2025-12-06,1,Avaria no transporte,10.51
+238,40,3814,1,2025-12-06,7,Vencimento,23.31
+239,40,3895,1,2025-12-06,1,Embalagem danificada,3.34
+240,25,3891,1,2025-12-07,1,Quebra da cadeia de frio,55.45
+241,38,3907,2,2025-12-08,3,Quebra da cadeia de frio,24.99
+242,40,3833,3,2025-12-09,1,Vencimento,3.35
+243,17,3899,2,2025-12-14,1,Avaria no transporte,7.85
+244,35,3941,1,2025-12-15,3,Embalagem danificada,27.3
+245,40,3917,2,2025-12-16,1,Vencimento,3.33
+246,13,3945,3,2025-12-17,1,Embalagem danificada,6.11
+247,21,3939,3,2025-12-17,1,Avaria no transporte,10.43
+248,33,3974,2,2025-12-21,2,Embalagem danificada,7.42
+249,40,3965,1,2025-12-21,12,Vencimento,39.96
+250,40,3975,2,2025-12-22,11,Vencimento,36.52
+251,7,3977,1,2025-12-23,1,Quebra da cadeia de frio,8.21
+252,9,4061,1,2025-12-24,3,Quebra da cadeia de frio,41.16
+253,40,3987,3,2025-12-24,5,Vencimento,16.5
+254,7,4148,3,2025-12-30,4,Avaria no transporte,32.68
+255,23,4093,2,2026-01-01,1,Embalagem danificada,14.14
+256,40,4101,1,2026-01-04,39,Vencimento,129.48
+257,40,4123,2,2026-01-05,50,Vencimento,165.5
+258,28,4221,1,2026-01-09,1,Quebra da cadeia de frio,27.59
+259,4,4336,3,2026-01-18,2,Quebra da cadeia de frio,21.92
+260,40,4237,1,2026-01-18,17,Vencimento,57.12
+261,16,4283,2,2026-01-19,1,Quebra da cadeia de frio,3.89
+262,20,4317,3,2026-01-20,1,Embalagem danificada,16.87
+263,23,4368,3,2026-01-20,1,Avaria no transporte,14.06
+264,39,4383,2,2026-01-22,2,Embalagem danificada,20.96
+265,18,4341,1,2026-01-23,2,Embalagem danificada,11.24
+266,20,4317,3,2026-01-24,1,Avaria no transporte,16.87
+267,17,4326,2,2026-01-28,1,Avaria no transporte,7.82
+268,40,4384,1,2026-02-01,12,Vencimento,39.96
+269,40,4407,3,2026-02-02,2,Vencimento,6.72
+270,30,4358,3,2026-02-04,1,Quebra da cadeia de frio,18.59
+271,25,4452,1,2026-02-07,1,Avaria no transporte,55.7
+272,27,4576,1,2026-02-08,4,Quebra da cadeia de frio,91.2
+273,40,4481,3,2026-02-10,2,Vencimento,6.76
+274,11,4535,1,2026-02-11,1,Avaria no transporte,36.68
+275,40,4543,1,2026-02-14,61,Vencimento,204.96
+276,36,4631,2,2026-02-16,1,Avaria no transporte,3.43
+277,40,4581,3,2026-02-17,28,Vencimento,93.24
+278,9,4617,3,2026-02-18,1,Quebra da cadeia de frio,13.78
+279,30,4717,1,2026-02-22,3,Avaria no transporte,56.43
+280,40,4632,2,2026-02-23,10,Vencimento,33.4
+281,15,4743,3,2026-02-24,7,Embalagem danificada,17.5
+282,17,4694,1,2026-02-28,1,Avaria no transporte,7.9
+283,17,4694,1,2026-03-01,1,Avaria no transporte,7.9
+284,34,4735,3,2026-03-01,1,Embalagem danificada,4.41
+285,40,4705,3,2026-03-02,29,Vencimento,96.86
+286,19,4763,3,2026-03-04,1,Quebra da cadeia de frio,4.6
+287,30,4806,2,2026-03-05,2,Avaria no transporte,37.7
+288,16,4813,1,2026-03-06,4,Quebra da cadeia de frio,15.72
+289,23,4815,2,2026-03-06,4,Quebra da cadeia de frio,57.12
+290,37,4783,1,2026-03-07,1,Embalagem danificada,3.67
+291,40,4775,2,2026-03-10,40,Vencimento,133.6
+292,1,4885,2,2026-03-11,2,Avaria no transporte,13.9
+293,17,4832,1,2026-03-11,4,Quebra da cadeia de frio,31.6
+294,13,4899,2,2026-03-16,1,Embalagem danificada,6.17
+295,2,4839,3,2026-03-17,1,Quebra da cadeia de frio,9.34
+296,40,4856,3,2026-03-18,22,Vencimento,74.14
+297,21,4862,3,2026-03-20,1,Quebra da cadeia de frio,10.52
+298,31,4921,1,2026-03-20,1,Avaria no transporte,31.88
+299,16,4939,3,2026-03-21,1,Avaria no transporte,3.97
+300,8,4874,3,2026-03-22,1,Avaria no transporte,8.78
+301,27,4931,3,2026-03-23,1,Quebra da cadeia de frio,22.92
+302,40,4918,2,2026-03-23,41,Vencimento,137.35
+303,28,4942,3,2026-03-24,1,Quebra da cadeia de frio,28.0
+304,8,5021,3,2026-03-25,1,Quebra da cadeia de frio,8.78
+305,19,5048,3,2026-03-27,3,Embalagem danificada,13.86
+306,14,4995,2,2026-03-29,1,Embalagem danificada,1.63
+307,40,4978,3,2026-03-30,4,Vencimento,13.48
+308,39,5019,1,2026-04-01,1,Avaria no transporte,10.59
+309,34,5072,1,2026-04-03,1,Avaria no transporte,4.44
+310,40,5041,1,2026-04-04,13,Vencimento,43.68
+311,21,5107,1,2026-04-05,3,Avaria no transporte,31.92
+312,37,5091,2,2026-04-05,1,Embalagem danificada,3.66
+313,39,5093,3,2026-04-05,1,Embalagem danificada,10.55
+314,40,5055,2,2026-04-06,12,Vencimento,40.2
+315,34,5219,1,2026-04-11,2,Quebra da cadeia de frio,8.9
+316,40,5151,3,2026-04-14,2,Vencimento,6.8
+317,23,5257,2,2026-04-16,4,Embalagem danificada,57.08
+318,1,5262,1,2026-04-18,5,Quebra da cadeia de frio,34.85
+319,3,5230,3,2026-04-19,1,Embalagem danificada,8.15
+320,40,5201,2,2026-04-20,8,Vencimento,27.28
+321,40,5221,3,2026-04-22,1,Vencimento,3.38
+322,24,5267,1,2026-04-23,1,Embalagem danificada,17.83
+323,40,5261,1,2026-04-26,27,Vencimento,90.72
+324,22,5372,2,2026-04-29,3,Embalagem danificada,23.97
+325,4,5359,1,2026-05-03,1,Embalagem danificada,11.02
+326,33,5348,3,2026-05-03,1,Quebra da cadeia de frio,3.8
+327,12,5381,3,2026-05-04,1,Embalagem danificada,5.05
+328,40,5358,3,2026-05-05,16,Vencimento,53.92
+329,1,5398,2,2026-05-09,1,Quebra da cadeia de frio,7.0
+330,40,5411,1,2026-05-11,36,Vencimento,122.76
+331,6,5465,3,2026-05-14,1,Avaria no transporte,8.7
+332,18,5565,1,2026-05-19,1,Embalagem danificada,5.71
+333,18,5546,3,2026-05-20,1,Quebra da cadeia de frio,5.76
+334,40,5501,3,2026-05-20,8,Vencimento,27.28
+335,4,5562,3,2026-05-21,1,Avaria no transporte,11.14
+336,5,5502,3,2026-05-22,1,Avaria no transporte,15.46
+337,31,5569,1,2026-05-22,1,Embalagem danificada,32.02
+338,40,5538,1,2026-05-24,19,Vencimento,65.17
+339,14,5591,1,2026-05-28,1,Quebra da cadeia de frio,1.66
+340,40,5616,2,2026-05-31,18,Vencimento,60.66
+341,36,5666,3,2026-06-01,1,Avaria no transporte,3.53
+342,40,5626,3,2026-06-01,1,Vencimento,3.42
+343,6,5701,1,2026-06-03,1,Embalagem danificada,8.72
+344,32,5696,1,2026-06-04,1,Avaria no transporte,7.7
+345,36,5682,1,2026-06-05,1,Avaria no transporte,3.54
+346,10,5704,1,2026-06-09,1,Quebra da cadeia de frio,7.55
+347,25,5786,2,2026-06-13,1,Avaria no transporte,56.52
+348,26,5788,3,2026-06-17,1,Quebra da cadeia de frio,9.15
+349,33,5833,3,2026-06-17,1,Quebra da cadeia de frio,3.79
+350,4,5757,1,2026-06-18,1,Avaria no transporte,11.11
+351,38,5861,1,2026-06-19,2,Embalagem danificada,16.9
+352,34,5928,1,2026-06-20,2,Embalagem danificada,9.06
+353,40,5842,2,2026-06-21,12,Vencimento,40.92
+354,36,5985,2,2026-06-25,2,Quebra da cadeia de frio,7.06
+355,8,5906,2,2026-06-26,1,Quebra da cadeia de frio,8.86
+356,40,5988,1,2026-07-06,11,Vencimento,37.62
+357,6,6027,3,2026-07-07,1,Embalagem danificada,8.66
+358,18,5909,3,2026-07-07,12,Vencimento,69.0
+359,21,6094,3,2026-07-07,2,Avaria no transporte,21.32
+360,40,5998,3,2026-07-07,12,Vencimento,40.8
+361,4,6043,1,2026-07-08,2,Quebra da cadeia de frio,22.2
+362,15,6072,1,2026-07-08,4,Embalagem danificada,10.16
+363,19,6038,3,2026-07-08,1,Quebra da cadeia de frio,4.66
+364,22,6061,3,2026-07-08,4,Avaria no transporte,32.32
+365,36,6123,1,2026-07-08,2,Avaria no transporte,7.04
+366,16,6158,3,2026-07-13,3,Avaria no transporte,12.12
+367,40,6056,2,2026-07-13,25,Vencimento,85.25
+368,13,6156,3,2026-07-15,1,Embalagem danificada,6.3
+369,3,6139,1,2026-07-18,1,Quebra da cadeia de frio,8.34
+370,40,6145,3,2026-07-21,37,Vencimento,126.54
+371,18,6049,1,2026-07-22,16,Vencimento,91.84
+372,30,6199,1,2026-07-23,1,Avaria no transporte,19.11
+373,32,6236,3,2026-07-23,1,Embalagem danificada,7.79
+374,18,6073,2,2026-07-24,18,Vencimento,103.5
+375,4,6183,2,2026-07-25,1,Embalagem danificada,11.16
+376,18,6129,3,2026-07-26,11,Vencimento,63.69
+377,40,6192,2,2026-07-26,15,Vencimento,52.05
+378,13,6176,2,2026-07-29,1,Avaria no transporte,6.23
+379,39,6310,3,2026-07-30,1,Embalagem danificada,10.84
+380,9,6259,3,2026-08-03,1,Embalagem danificada,14.19
+381,40,6274,3,2026-08-03,15,Vencimento,51.75
+382,15,6379,3,2026-08-04,2,Quebra da cadeia de frio,5.1
+383,36,6373,3,2026-08-10,1,Quebra da cadeia de frio,3.53
+384,40,6338,2,2026-08-10,1,Vencimento,3.42
+385,3,6403,1,2026-08-11,1,Embalagem danificada,8.37
+386,4,6316,2,2026-08-11,1,Embalagem danificada,11.09
+387,2,6375,2,2026-08-12,1,Embalagem danificada,9.68
+388,36,6402,2,2026-08-13,1,Avaria no transporte,3.55
+389,36,6373,3,2026-08-13,1,Avaria no transporte,3.53
+390,18,6277,1,2026-08-14,35,Vencimento,203.7
+391,32,6414,1,2026-08-14,1,Avaria no transporte,7.73
+392,18,6320,3,2026-08-17,18,Vencimento,104.04
+393,40,6407,3,2026-08-17,13,Vencimento,44.59
+394,14,6425,1,2026-08-19,3,Embalagem danificada,4.98
+395,18,6346,2,2026-08-19,22,Vencimento,127.82
+396,36,6505,3,2026-08-20,1,Avaria no transporte,3.52
+397,18,6530,3,2026-08-22,1,Quebra da cadeia de frio,5.87
+398,15,6478,1,2026-08-24,1,Quebra da cadeia de frio,2.58
+399,17,6468,3,2026-08-24,1,Quebra da cadeia de frio,8.09
+400,40,6463,2,2026-08-24,6,Vencimento,20.52
+401,10,6510,2,2026-08-31,1,Avaria no transporte,7.63
+402,22,6611,2,2026-09-03,2,Quebra da cadeia de frio,16.3
+403,33,6657,2,2026-09-05,5,Quebra da cadeia de frio,19.25
+404,40,6575,1,2026-09-05,14,Vencimento,48.02
+405,25,6682,2,2026-09-06,1,Avaria no transporte,57.83
+406,18,6530,3,2026-09-07,11,Vencimento,64.57
+407,40,6591,2,2026-09-07,6,Vencimento,20.88
+408,14,6608,2,2026-09-08,1,Avaria no transporte,1.67
+409,19,6654,3,2026-09-08,2,Quebra da cadeia de frio,9.5
+410,33,6657,2,2026-09-09,6,Avaria no transporte,23.1
+411,18,6549,2,2026-09-10,18,Vencimento,103.86
+412,25,6682,2,2026-09-10,2,Avaria no transporte,115.66
+413,18,6538,1,2026-09-11,24,Vencimento,138.24
+414,16,6641,1,2026-09-12,1,Quebra da cadeia de frio,4.06
+415,18,6788,1,2026-09-19,1,Quebra da cadeia de frio,5.83
+416,12,6819,1,2026-09-22,8,Quebra da cadeia de frio,40.88
+417,10,6830,2,2026-09-24,1,Embalagem danificada,7.75
+418,26,6716,1,2026-09-27,1,Quebra da cadeia de frio,9.27
+419,9,6803,1,2026-09-28,1,Avaria no transporte,14.29
+420,18,6714,3,2026-09-28,6,Vencimento,35.1
+421,29,6840,2,2026-09-28,1,Quebra da cadeia de frio,35.45
+422,11,6087,3,2026-09-29,7,Vencimento,260.96
+423,18,6738,2,2026-10-01,6,Vencimento,34.86
+424,6,6847,2,2026-10-03,1,Quebra da cadeia de frio,8.73
+425,11,6126,1,2026-10-03,16,Vencimento,595.68
+426,22,6824,1,2026-10-04,1,Avaria no transporte,8.12
+427,18,6788,1,2026-10-07,5,Vencimento,29.15
+428,34,6948,2,2026-10-12,1,Avaria no transporte,4.6
+429,40,6915,1,2026-10-12,17,Vencimento,58.65
+430,11,6293,2,2026-10-14,12,Vencimento,445.8
+431,20,6946,2,2026-10-16,1,Quebra da cadeia de frio,17.2
+432,20,7040,3,2026-10-19,1,Embalagem danificada,17.27
+433,40,6977,3,2026-10-20,2,Vencimento,6.96
+434,21,7084,2,2026-10-21,7,Embalagem danificada,76.72
+435,18,6919,3,2026-10-22,6,Vencimento,34.8
+436,6,7023,3,2026-10-23,1,Quebra da cadeia de frio,8.82
+437,18,6939,2,2026-10-23,6,Vencimento,34.86
+438,36,6976,2,2026-10-24,7,Avaria no transporte,24.85
+439,3,7010,3,2026-10-25,11,Quebra da cadeia de frio,92.07
+440,40,7047,1,2026-10-25,33,Vencimento,114.84
+441,40,7070,3,2026-10-27,17,Vencimento,58.65
+442,39,7171,2,2026-10-31,1,Avaria no transporte,10.99
+443,9,7024,3,2026-11-03,126,Vencimento,1832.04
+444,40,7128,3,2026-11-03,16,Vencimento,55.36
+445,1,7159,1,2026-11-05,2,Embalagem danificada,14.46
+446,9,7034,2,2026-11-05,87,Vencimento,1257.15
+447,38,7138,1,2026-11-05,2,Embalagem danificada,17.32
+448,40,7182,1,2026-11-09,5,Vencimento,17.45
+449,40,7183,2,2026-11-09,19,Vencimento,66.12
+450,2,7202,3,2026-11-10,1,Embalagem danificada,9.73
+451,15,7037,2,2026-11-10,447,Vencimento,1148.79
+452,9,7104,2,2026-11-12,16,Vencimento,230.4
+453,15,7061,1,2026-11-12,431,Vencimento,1116.29
+454,38,7069,1,2026-11-13,324,Vencimento,2799.36
+455,15,7081,3,2026-11-14,388,Vencimento,1001.04
+456,8,7252,1,2026-11-16,1,Avaria no transporte,9.03
+457,40,7248,2,2026-11-16,7,Vencimento,24.64
+458,40,7249,3,2026-11-16,24,Vencimento,84.24
+459,4,7057,3,2026-11-17,133,Vencimento,1496.25
+460,10,7307,1,2026-11-18,2,Embalagem danificada,15.7
+461,15,7121,1,2026-11-19,79,Vencimento,203.03
+462,4,7056,1,2026-11-20,355,Vencimento,3990.2
+463,34,7341,3,2026-11-21,1,Avaria no transporte,4.61
+464,4,7193,3,2026-11-23,1,Avaria no transporte,11.37
+465,9,7238,2,2026-11-23,29,Vencimento,415.28
+466,40,7304,1,2026-11-23,9,Vencimento,31.32
+467,4,7109,3,2026-11-24,3,Vencimento,34.35
+468,4,7295,2,2026-11-25,1,Quebra da cadeia de frio,11.29
+469,9,7297,2,2026-11-30,87,Vencimento,1256.28
+470,40,7377,2,2026-11-30,33,Vencimento,115.83

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FRIOMAX Analytics — Inteligência de Estoque (dados simulados)</title>
+<style>
+:root{--navy:#0B2A4A;--blue:#2F5D8C;--grey:#7F8C8D;--bg:#F4F6F9;--line:#D5DBE3;--red:#C0392B;--orange:#E67E22;--yellow:#F1C40F;--green:#2E8B57}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:var(--navy)}
+header{background:var(--navy);color:#fff;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header h1{margin:0;font-size:20px}header small{opacity:.8}
+.wrap{max-width:1280px;margin:0 auto;padding:16px 24px 40px}
+.filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.filters label{font-size:12px;color:#44546A;display:flex;flex-direction:column;gap:3px}
+select{padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--navy);min-width:170px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.kpi .v{font-size:22px;font-weight:600}.kpi .l{font-size:11px;color:#44546A;text-transform:uppercase;letter-spacing:.3px}
+.kpi.bad .v{color:var(--red)}.kpi.ok .v{color:var(--green)}.kpi.warn .v{color:var(--orange)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:12px;margin-bottom:12px}
+h2{font-size:14px;margin:0 0 10px}
+.bar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:12px;cursor:pointer}
+.bar .n{width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar .t{flex:1;background:#EAF0F7;height:16px;border-radius:3px}
+.bar .f{height:16px;border-radius:3px}.bar .x{width:84px;text-align:right}.bar.sel{font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:12px}th{background:var(--navy);color:#fff;text-align:left;padding:6px 8px;position:sticky;top:0;cursor:pointer}
+td{padding:5px 8px;border-bottom:1px solid #EEF1F5}tbody tr{cursor:pointer}tbody tr:hover{background:#EAF0F7}
+.tag{padding:2px 8px;border-radius:10px;color:#fff;font-size:11px;white-space:nowrap}
+.scroll{max-height:340px;overflow:auto}
+#detail{border:2px solid var(--blue)}#detail.hidden{display:none}
+.rec{background:#FFF8E5;border-left:4px solid var(--orange);padding:8px 12px;margin:6px 0;font-size:13px;border-radius:4px}
+.note{font-size:11px;color:#44546A;margin-top:18px}
+button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 12px;cursor:pointer;color:var(--navy)}
+svg text{font-size:10px;fill:#44546A}
+</style>
+</head>
+<body>
+<header><h1>FRIOMAX Analytics — Inteligência de Estoque</h1><small>Data de referência 01/12/2026 · dados 100% simulados</small></header>
+<div class="wrap">
+  <div class="filters">
+    <label>Loja<select id="fLoja"></select></label>
+    <label>Categoria<select id="fCat"></select></label>
+    <label>Classificação<select id="fCls"></select></label>
+    <label>&nbsp;<button id="fReset">Limpar filtros</button></label>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid">
+    <div class="card"><h2>Valor em estoque por classificação (clique para filtrar)</h2><div id="chCls"></div></div>
+    <div class="card"><h2>Valor em estoque por categoria (clique para filtrar)</h2><div id="chCat"></div></div>
+  </div>
+  <div class="card" style="margin-bottom:12px"><h2 id="tLine">Vendas mensais: realizado, ano anterior e previsão</h2><div id="chLine"></div></div>
+  <div class="card" style="margin-bottom:12px"><h2>Produtos (clique em uma linha para detalhar)</h2>
+    <div class="scroll"><table id="tbl"><thead></thead><tbody></tbody></table></div></div>
+  <div class="card hidden" id="detail"></div>
+  <p class="note">Projeto de portfólio com dados fictícios gerados por simulação. Dashboard principal: Power BI. Previsão simples e explicável (ver documentation/methodology.md); não constitui previsão real.</p>
+</div>
+<script>
+const D = __DATA__;
+const COL = {"CRÍTICO":"#C0392B","REPOSIÇÃO":"#E67E22","ATENÇÃO":"#F1C40F","SAUDÁVEL":"#2E8B57","SEM GIRO":"#7F8C8D"};
+const ORD = ["CRÍTICO","REPOSIÇÃO","ATENÇÃO","SAUDÁVEL","SEM GIRO"];
+const brl = v => "R$ " + Math.round(v||0).toLocaleString("pt-BR");
+const num = v => Math.round(v||0).toLocaleString("pt-BR");
+const pct = v => v==null ? "—" : (v*100).toFixed(1).replace(".",",")+"%";
+const S = {loja:"", cat:"", cls:"", prod:null, sort:"valor_estoque", dir:-1};
+const lojas = [...new Map(D.rows.map(r=>[r.id_loja,r.nome_unidade])).entries()].sort((a,b)=>a[0]-b[0]);
+const cats = [...new Set(D.rows.map(r=>r.categoria))].sort();
+function fill(id, opts, label){ const e=document.getElementById(id); e.innerHTML=`<option value="">${label}</option>`+opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join(""); e.onchange=()=>{S[{fLoja:"loja",fCat:"cat",fCls:"cls"}[id]]=e.value;S.prod=null;render()}; }
+fill("fLoja", lojas, "Todas as lojas"); fill("fCat", cats.map(c=>[c,c]), "Todas as categorias"); fill("fCls", ORD.map(c=>[c,c]), "Todas as classificações");
+document.getElementById("fReset").onclick=()=>{S.loja=S.cat=S.cls="";S.prod=null;["fLoja","fCat","fCls"].forEach(i=>document.getElementById(i).value="");render()};
+const rowsF = (ignoreCls=false) => D.rows.filter(r => (!S.loja||r.id_loja==S.loja) && (!S.cat||r.categoria==S.cat) && (ignoreCls||!S.cls||r.classificacao==S.cls));
+const sum = (a,k)=>a.reduce((s,r)=>s+(r[k]||0),0);
+function kpis(){
+  const R=rowsF(), tot=sum(R,"valor_estoque"), sau=sum(R.filter(r=>r.classificacao=="SAUDÁVEL"),"valor_estoque");
+  const crit=new Set(R.filter(r=>r.classificacao=="CRÍTICO").map(r=>r.id_produto)).size;
+  const rep=new Set(R.filter(r=>r.classificacao=="REPOSIÇÃO").map(r=>r.id_produto)).size;
+  const g1=sum(R,"giro_medio_atual"), g0=sum(R,"giro_medio_anterior");
+  const items=[["Valor em estoque (custo)",brl(tot),""],["Produtos em estoque",new Set(R.filter(r=>r.estoque_qtd>0).map(r=>r.id_produto)).size,""],
+   ["Produtos críticos",crit,"bad"],["Valor em risco de vencer",brl(sum(R,"valor_risco")),"bad"],["Produtos p/ reposição",rep,"warn"],
+   ["Estoque saudável",pct(tot?sau/tot:0),"ok"],["Giro médio mensal (un.)",num(g1),""],["Giro vs. ano anterior",g0?pct(g1/g0-1):"—",""]];
+  document.getElementById("kpis").innerHTML=items.map(i=>`<div class="card kpi ${i[2]}"><div class="l">${i[0]}</div><div class="v">${i[1]}</div></div>`).join("");
+}
+function bars(id, entries, key, colorFn){
+  const max=Math.max(1,...entries.map(e=>e[1]));
+  document.getElementById(id).innerHTML=entries.map(e=>`<div class="bar ${S[key]==e[0]?"sel":""}" data-k="${e[0]}"><div class="n" title="${e[0]}">${e[0]}</div><div class="t"><div class="f" style="width:${e[1]/max*100}%;background:${colorFn(e[0])}"></div></div><div class="x">${brl(e[1])}</div></div>`).join("");
+  document.querySelectorAll(`#${id} .bar`).forEach(b=>b.onclick=()=>{const v=b.dataset.k;S[key]=S[key]==v?"":v;
+    document.getElementById({cls:"fCls",cat:"fCat"}[key]).value=S[key];S.prod=null;render()});
+}
+function charts(){
+  const A=rowsF(true), B=rowsF();
+  bars("chCls", ORD.map(c=>[c,sum(A.filter(r=>r.classificacao==c),"valor_estoque")]), "cls", c=>COL[c]);
+  const byCat=cats.map(c=>[c,sum(B.filter(r=>r.categoria==c),"valor_estoque")]).sort((a,b)=>b[1]-a[1]);
+  bars("chCat", byCat, "cat", ()=>"#2F5D8C");
+}
+function monthlySeries(prodId){
+  const sel=new Set(rowsF().filter(r=>prodId==null||r.id_produto==prodId).map(r=>r.id_produto+"|"+r.id_loja));
+  const m={Realizado:{},Previsto:{}};
+  D.monthly.forEach(x=>{ if(sel.has(x.id_produto+"|"+x.id_loja)) m[x.tipo][x.ano_mes]=(m[x.tipo][x.ano_mes]||0)+x.q; });
+  return m;
+}
+function line(id, m){
+  const real=Object.keys(m.Realizado).sort(), prev=Object.keys(m.Previsto).sort(), all=real.concat(prev);
+  const ly=ym=>{const [y,mo]=ym.split("-");return (+y-1)+"-"+mo};
+  const sR=all.map(k=>m.Realizado[k]??null), sP=all.map(k=>m.Previsto[k]??null), sL=all.map(k=>m.Realizado[ly(k)]??null);
+  const lastR=real.length-1; if(prev.length) sP[lastR]=sR[lastR];
+  const W=1200,H=260,P={l:56,r:12,t:12,b:34}, max=Math.max(1,...sR.filter(v=>v!=null),...sP.filter(v=>v!=null),...sL.filter(v=>v!=null))*1.08;
+  const x=i=>P.l+i*(W-P.l-P.r)/Math.max(1,all.length-1), y=v=>H-P.b-(v/max)*(H-P.t-P.b);
+  const path=(s,dash,c)=>{let d="",st=true;s.forEach((v,i)=>{if(v==null){st=true;return}d+=(st?"M":"L")+x(i).toFixed(1)+","+y(v).toFixed(1)+" ";st=false});return `<path d="${d}" fill="none" stroke="${c}" stroke-width="2" ${dash?'stroke-dasharray="6 4"':""}/>`};
+  let g=""; for(let i=0;i<=4;i++){const v=max*i/4;g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="#E3E8EF"/><text x="${P.l-6}" y="${y(v)+3}" text-anchor="end">${num(v)}</text>`}
+  all.forEach((k,i)=>{if(i%3==0&&i<all.length-2||i==all.length-1) g+=`<text x="${x(i)}" y="${H-12}" text-anchor="${i==all.length-1?"end":"middle"}">${k}</text>`});
+  document.getElementById(id).innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%">${g}${path(sL,false,"#B0B8C4")}${path(sR,false,"#0B2A4A")}${path(sP,true,"#E67E22")}
+   <text x="${P.l+6}" y="${P.t+8}" style="fill:#0B2A4A">━ Realizado</text><text x="${P.l+86}" y="${P.t+8}" style="fill:#B0B8C4">━ Ano anterior</text><text x="${P.l+186}" y="${P.t+8}" style="fill:#E67E22">╍ Previsto</text></svg>`;
+}
+function products(){
+  const g={}; rowsF().forEach(r=>{const p=g[r.id_produto]||(g[r.id_produto]={id:r.id_produto,nome:r.nome_produto,sku:r.sku,cat:r.categoria,ord:9,estoque_qtd:0,valor_estoque:0,valor_risco:0,valor_excedente:0,giro:0,giro0:0,valor_reposicao:0});
+    p.ord=Math.min(p.ord,r.ordem_classificacao);["estoque_qtd","valor_estoque","valor_risco","valor_excedente","valor_reposicao"].forEach(k=>p[k]+=r[k]||0);p.giro+=r.giro_medio_atual||0;p.giro0+=r.giro_medio_anterior||0});
+  return Object.values(g).map(p=>({...p,cls:ORD[p.ord-1],var:p.giro0?p.giro/p.giro0-1:null}));
+}
+const COLS=[["nome","Produto"],["cat","Categoria"],["cls","Classe"],["estoque_qtd","Estoque (un.)"],["valor_estoque","Valor estoque"],["valor_risco","Em risco"],["giro","Giro mensal"],["var","Var. vs 2025"],["valor_reposicao","Compra rec."]];
+function table(){
+  const P=products().sort((a,b)=>{const x=S.sort=="cls"?a.ord:a[S.sort],y=S.sort=="cls"?b.ord:b[S.sort];return (x>y?1:x<y?-1:0)*S.dir});
+  const th=document.querySelector("#tbl thead"); th.innerHTML="<tr>"+COLS.map(c=>`<th data-k="${c[0]}">${c[1]}${S.sort==c[0]?(S.dir>0?" ▲":" ▼"):""}</th>`).join("")+"</tr>";
+  th.querySelectorAll("th").forEach(h=>h.onclick=()=>{const k=h.dataset.k;S.dir=S.sort==k?-S.dir:(k=="nome"||k=="cat"||k=="cls"?1:-1);S.sort=k;table()});
+  document.querySelector("#tbl tbody").innerHTML=P.map(p=>`<tr data-id="${p.id}"><td>${p.nome}</td><td>${p.cat}</td><td><span class="tag" style="background:${COL[p.cls]};${p.cls=="ATENÇÃO"?"color:#333":""}">${p.cls}</span></td>
+   <td>${num(p.estoque_qtd)}</td><td>${brl(p.valor_estoque)}</td><td>${brl(p.valor_risco)}</td><td>${num(p.giro)}</td><td>${pct(p.var)}</td><td>${brl(p.valor_reposicao)}</td></tr>`).join("");
+  document.querySelectorAll("#tbl tbody tr").forEach(tr=>tr.onclick=()=>{S.prod=+tr.dataset.id;detail();document.getElementById("detail").scrollIntoView({behavior:"smooth"})});
+}
+function detail(){
+  const el=document.getElementById("detail");
+  if(S.prod==null){el.classList.add("hidden");return}
+  const R=rowsF().filter(r=>r.id_produto==S.prod), p=products().find(x=>x.id==S.prod);
+  if(!p){el.classList.add("hidden");return}
+  const lots=D.lots.filter(l=>l.id_produto==S.prod&&R.some(r=>r.id_loja==l.id_loja)).sort((a,b)=>a.dias_restantes-b.dias_restantes||a.id_loja-b.id_loja);
+  const nome=id=>(lojas.find(l=>l[0]==id)||[0,""])[1].replace("FRIOMAX ","");
+  el.classList.remove("hidden");
+  el.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:17px;margin:0">${p.nome} <small style="color:#44546A">· ${p.sku} · ${p.cat}</small></h2><button id="close">Fechar ✕</button></div>
+  <div class="kpis" style="margin-top:10px">${[["Classe",`<span class="tag" style="background:${COL[p.cls]};${p.cls=="ATENÇÃO"?"color:#333":""}">${p.cls}</span>`],["Estoque (un.)",num(p.estoque_qtd)],["Valor em estoque",brl(p.valor_estoque)],["Giro médio mensal",num(p.giro)],["Var. vs. 2025",pct(p.var)],["Em risco de vencer",brl(p.valor_risco)],["Excedente",brl(p.valor_excedente)],["Lotes ativos",lots.length]].map(i=>`<div class="card kpi"><div class="l">${i[0]}</div><div class="v" style="font-size:18px">${i[1]}</div></div>`).join("")}</div>
+  <h2>Histórico de vendas e previsão (lojas filtradas)</h2><div id="dLine"></div>
+  <h2>Lotes ativos (ordem FEFO = vencimento mais próximo primeiro)</h2>
+  <div class="scroll"><table><thead><tr>${["Loja","FEFO","Lote","Validade","Dias","Qtd atual","Venda prevista até validade","Qtd em risco","Valor em risco","Status"].map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>
+  ${lots.map(l=>`<tr style="cursor:default"><td>${nome(l.id_loja)}</td><td>${l.ordem_fefo}</td><td>${l.id_lote}</td><td>${l.data_validade}</td><td>${l.dias_restantes}</td><td>${num(l.quantidade_atual)}</td><td>${l.venda_prev.toFixed(1)}</td><td>${l.qtd_risco.toFixed(1)}</td><td>${brl(l.valor_risco)}</td><td>${l.status_risco}</td></tr>`).join("")||'<tr><td colspan="10">Sem lotes ativos.</td></tr>'}</tbody></table></div>
+  <h2 style="margin-top:12px">Recomendação de ação (gerada pelas regras da view SQL)</h2>${R.map(r=>`<div class="rec"><b>${nome(r.id_loja)}:</b> ${r.recomendacao}</div>`).join("")}`;
+  document.getElementById("close").onclick=()=>{S.prod=null;detail()};
+  line("dLine", monthlySeries(S.prod));
+}
+function render(){kpis();charts();line("chLine",monthlySeries(null));table();detail()}
+render();
+</script>
+</body>
+</html>

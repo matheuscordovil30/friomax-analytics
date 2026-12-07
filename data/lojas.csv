@@ -1,0 +1,5 @@
+id_loja,nome_unidade,tipo_unidade,cidade,estado,regiao
+1,FRIOMAX Loja Centro,Loja,São Paulo,SP,Sudeste
+2,FRIOMAX Loja Campinas,Loja,Campinas,SP,Sudeste
+3,FRIOMAX Loja Curitiba,Loja,Curitiba,PR,Sul
+4,FRIOMAX Centro de Distribuição,Centro de Distribuição,Guarulhos,SP,Sudeste

@@ -1,0 +1,42 @@
+# Segredos
+.env
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Power BI (o .pbix pode ser versionado; ignore caches e backups)
+.pbi/
+*.pbix.bak
+*.pbit.bak
+**/localSettings.json
+**/cache.abf
+
+# Arquivos temporarios / sistema
+*.tmp
+*.log
+~$*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Streamlit (segredos locais)
+.streamlit/secrets.toml
+
+# Python/VS Code extras
+.env.*
+!.env.example
+*.egg-info/
+build/
+dist/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
