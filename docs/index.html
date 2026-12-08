@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FRIOMAX ANALYTICS — Inteligência de Estoque, Giro e Prevenção de Perdas</title>
+<meta name="description" content="Projeto de portfólio de Dados/BI: Python, PostgreSQL, SQL, Streamlit e Plotly para controle de estoque, risco de vencimento (FEFO), previsão de demanda e reposição. Dados fictícios.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap nav">
+    <a href="#inicio" class="brand"><span class="logo">❄</span> FRIOMAX <b>ANALYTICS</b></a>
+    <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav class="links">
+      <a href="#problema">Problema</a><a href="#arquitetura">Arquitetura</a><a href="#indicadores">Indicadores</a>
+      <a href="#dashboard">Dashboard</a><a href="#metodologia">Metodologia</a><a href="#resultados">Resultados</a>
+      <a href="#links" class="cta-sm">Acessar</a>
+    </nav>
+  </div>
+</header>
+
+<section id="inicio" class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Projeto de portfólio · Dados · BI · Analytics</p>
+    <h1>FRIOMAX ANALYTICS</h1>
+    <p class="lead">Inteligência de estoque, giro e prevenção de perdas para uma distribuidora de refrigerados e congelados:
+      onde está o capital parado, o que vai vencer, o que precisa ser comprado e qual ação tomar — com detalhamento até o lote.</p>
+    <div class="hero-actions">
+      <a class="btn primary" data-link="streamlit" href="#links">Abrir dashboard Streamlit</a>
+      <a class="btn ghost" data-link="github" href="#links">Código-fonte no GitHub</a>
+    </div>
+    <p class="notice">⚠️ A empresa <b>FRIOMAX DISTRIBUIDORA</b> e todos os dados são <b>fictícios</b>, gerados por simulação (SEED = 42). Nenhum resultado representa uma empresa real.</p>
+    <div class="kpis">
+      <div class="kpi"><span>Capital em estoque (custo)</span><b>R$ 300.066</b></div>
+      <div class="kpi red"><span>Valor em risco de vencimento</span><b>R$ 62.916</b><small>21,0% do estoque</small></div>
+      <div class="kpi green"><span>Estoque saudável</span><b>18,2%</b><small>do valor em estoque</small></div>
+      <div class="kpi orange"><span>Compra de reposição estimada</span><b>R$ 67.910</b><small>18 itens produto×loja</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="problema" class="wrap section">
+  <h2>Problema empresarial</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Contexto</h3>
+      <p>Distribuidora fictícia com <b>3 lojas</b> abastecidas por <b>1 centro de distribuição</b>, vendendo frios, queijos, laticínios,
+        carnes, pescados e vegetais congelados. Simulação de <b>24 meses</b> (dez/2024–nov/2026): cerca de <b>78 mil vendas</b>,
+        <b>7,5 mil lotes</b> e <b>40 produtos</b>.</p>
+    </div>
+    <div class="card">
+      <h3>Dores</h3>
+      <ul class="check">
+        <li>Compras acima da demanda e capital parado</li>
+        <li>Produtos vencendo antes de serem vendidos</li>
+        <li>Rupturas convivendo com excesso de estoque</li>
+        <li>Compras sem olhar o histórico e sem visibilidade do giro</li>
+      </ul>
+    </div>
+  </div>
+  <h2 class="mt">Objetivos da solução</h2>
+  <div class="grid3">
+    <div class="card icon"><i>💰</i><p>Medir o <b>capital imobilizado</b> (a custo) por produto, categoria e loja.</p></div>
+    <div class="card icon"><i>⏳</i><p>Projetar quanto de cada lote será vendido até a validade e quanto <b>vai vencer</b> (FEFO).</p></div>
+    <div class="card icon"><i>🏷️</i><p>Classificar cada produto×loja em <b>CRÍTICO, REPOSIÇÃO, ATENÇÃO, SAUDÁVEL ou SEM GIRO</b>, sem contradições.</p></div>
+    <div class="card icon"><i>🛒</i><p>Indicar <b>o que comprar, quanto e quando</b> — e o que suspender.</p></div>
+    <div class="card icon"><i>📈</i><p>Prever a demanda de 30/60/90 dias e 6 meses com método simples e explicável.</p></div>
+    <div class="card icon"><i>🔎</i><p>Entregar dashboard executivo com navegação até o <b>lote individual</b>.</p></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap section">
+    <h2>Tecnologias e bibliotecas</h2>
+    <div class="tags">
+      <span>Python 3</span><span>pandas</span><span>NumPy</span><span>psycopg2</span><span>Streamlit</span><span>Plotly</span>
+      <span>PostgreSQL</span><span>SQL (CTEs, window functions, FILTER)</span>
+      <span>HTML / CSS / JavaScript</span><span>Git / GitHub</span>
+    </div>
+    <div class="grid3 mt">
+      <div class="card"><h3>Python</h3><p>Simulação diária dos dados, 41 checagens de validação, previsão de demanda, projeção FEFO por lote e réplica da classificação para conferência.</p></div>
+      <div class="card"><h3>PostgreSQL / SQL</h3><p>Modelo estrela, views analíticas com as regras de negócio e recomendações, e 12 consultas de negócio.</p></div>
+      <div class="card"><h3>Visualização</h3><p>App Streamlit interativo com gráficos Plotly, filtros por loja/categoria/produto e dashboard HTML complementar offline.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="arquitetura" class="wrap section">
+  <h2>Arquitetura</h2>
+  <div class="flow">
+    <div class="step"><b>generate_dataset.py</b><span>CSVs simulados</span></div>
+    <div class="arrow">→</div>
+    <div class="step"><b>data_validation.py</b><span>41 checagens</span></div>
+    <div class="arrow">→</div>
+    <div class="step"><b>demand_forecast.py</b><span>previsão · FEFO · classificação</span></div>
+    <div class="arrow">→</div>
+    <div class="step db"><b>PostgreSQL</b><span>tabelas + views analíticas</span></div>
+    <div class="arrow">→</div>
+    <div class="step out"><b>Streamlit · HTML</b><span>consumo e decisão</span></div>
+  </div>
+  <p class="muted">Modelo estrela: <code>dim_produtos</code>, <code>dim_lojas</code>, <code>dim_calendario</code> + <code>fato_vendas</code>, <code>fato_compras</code>,
+    <code>fato_estoque_lotes</code>, <code>fato_perda</code> e tabelas analíticas <code>prev_*</code>. O app Streamlit lê um snapshot das views SQL — os indicadores
+    não são recalculados fora do banco, e a classificação SQL foi comparada com a réplica em Python: <b>0 divergências em 120 itens</b>.</p>
+</section>
+
+<section id="indicadores" class="band">
+  <div class="wrap section">
+    <h2>Indicadores desenvolvidos</h2>
+    <div class="grid4">
+      <div class="card small"><b>Valor do estoque</b><p>total, por categoria, produto e loja; participação %</p></div>
+      <div class="card small"><b>Giro médio mensal</b><p>Set–Nov/2026 × Set–Nov/2025 e variação %</p></div>
+      <div class="card small"><b>Demanda prevista</b><p>30, 60 e 90 dias, prazo de reposição e 6 meses</p></div>
+      <div class="card small"><b>Risco de vencimento</b><p>venda prevista até a validade, qtd. e valor em risco por lote</p></div>
+      <div class="card small"><b>Cobertura</b><p>dias de demanda cobertos pelo estoque</p></div>
+      <div class="card small"><b>Excedente</b><p>valor acima de 90 dias de demanda ou vencendo</p></div>
+      <div class="card small"><b>Reposição</b><p>quantidade e valor de compra recomendada</p></div>
+      <div class="card small"><b>Perdas realizadas</b><p>por motivo, loja e produto</p></div>
+    </div>
+    <h3 class="mt">Regras de classificação (a primeira verdadeira vence)</h3>
+    <div class="rules">
+      <div><span class="pill gray">SEM GIRO</span> nenhuma venda em Set–Nov/2026</div>
+      <div><span class="pill red">CRÍTICO</span> valor em risco ≥ R$ 1.000 <b>e</b> ≥ 25% do estoque</div>
+      <div><span class="pill orange">REPOSIÇÃO</span> estoque + trânsito ≤ demanda do prazo de reposição + mínimo</div>
+      <div><span class="pill yellow">ATENÇÃO</span> algum risco de vencimento, queda ≥ 20% vs. 2025 ou cobertura &gt; 90 dias</div>
+      <div><span class="pill green">SAUDÁVEL</span> demais casos</div>
+    </div>
+  </div>
+</section>
+
+<section id="dashboard" class="wrap section">
+  <h2>Prints reais do dashboard</h2>
+  <p class="muted">Capturas do aplicativo Streamlit do projeto. Clique para ampliar.</p>
+  <div class="tabs" role="tablist"></div>
+  <figure class="viewer">
+    <img id="shot" src="img/streamlit_01_visao_executiva.png" alt="Visão executiva do dashboard FRIOMAX">
+    <figcaption id="shot-cap"></figcaption>
+  </figure>
+</section>
+
+<section id="metodologia" class="band">
+  <div class="wrap section">
+    <h2>Metodologia de análise</h2>
+    <ol class="steps">
+      <li><b>Nível</b> — giro médio mensal de Set–Nov/2026 por produto×loja.</li>
+      <li><b>Sazonalidade</b> — índice mensal por categoria a partir do ano anterior, limitado a [0,6; 1,6].</li>
+      <li><b>Tendência amortecida</b> — metade da variação anual (limitada a ±50%), projetada linearmente.</li>
+      <li><b>FEFO por lote</b> — a demanda diária prevista (com fator conservador 0,90) consome os lotes por ordem de validade; a sobra no vencimento é a <i>quantidade em risco</i>.</li>
+      <li><b>Classificação e recomendação</b> — regras em ordem de prioridade nas views SQL, gerando o texto de ação por produto×loja.</li>
+      <li><b>Validação</b> — 41 checagens (integridade, datas, conservação de estoque, recálculo do giro) e conferência SQL × Python.</li>
+    </ol>
+    <p class="muted">Limitações declaradas: dados simulados com cenários desenhados intencionalmente; previsão sem backtest e sem promoções/feriados móveis; custos e prazos de reposição constantes.</p>
+  </div>
+</section>
+
+<section id="resultados" class="wrap section">
+  <h2>Resultados e decisões possíveis</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>O que os dados mostram</h3>
+      <ul class="facts">
+        <li><b>11 itens críticos</b> (6 produtos) concentram R$ 54.053 do valor em risco.</li>
+        <li><b>51 dos 191 lotes</b> têm algum risco; 46 lotes vencem em até 30 dias.</li>
+        <li>Pescados Congelados = <b>44%</b> do capital; só o Salmão Posta 500g = <b>26%</b>.</li>
+        <li>R$ 88 mil de excedente convivendo com R$ 68 mil de compras urgentes: o capital está nos produtos errados.</li>
+        <li>Volume Set–Nov/26 vs. 25: <b>−0,3%</b>; receita: <b>+4,0%</b> (efeito preço).</li>
+        <li>Curitiba: menor loja e maior proporção de estoque em risco (<b>32,3%</b>).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Decisões que a solução suporta</h3>
+      <ul class="check">
+        <li>Suspender compras dos itens críticos e com cobertura &gt; 90 dias</li>
+        <li>Ação comercial nos lotes que vencem em até 15 dias (promoção, combos, transferência)</li>
+        <li>Emitir compra de reposição para os 18 itens sinalizados</li>
+        <li>Dimensionar compras pelo histórico: demanda do prazo de reposição + mínimo, limitado a 40% da validade</li>
+        <li>Revisar o portfólio sem giro e as compras de perecíveis em Curitiba</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="links" class="band dark">
+  <div class="wrap section center">
+    <h2>Acesse o projeto</h2>
+    <div class="link-cards">
+      <a class="lcard" data-link="streamlit" href="#" target="_blank" rel="noopener"><b>Dashboard Streamlit</b><span data-status="streamlit"></span></a>
+      <a class="lcard" data-link="github" href="#" target="_blank" rel="noopener"><b>Código-fonte (GitHub)</b><span data-status="github"></span></a>
+      <a class="lcard" data-link="docs" href="#" target="_blank" rel="noopener"><b>Documentação técnica</b><span data-status="docs"></span></a>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap foot">
+  <p>FRIOMAX ANALYTICS · projeto de portfólio educacional · empresa, marcas, produtos e dados <b>fictícios</b> · Licença MIT</p>
+</footer>
+
+<div class="lightbox" hidden><img alt=""><button aria-label="Fechar">✕</button></div>
+<script src="script.js"></script>
+</body>
+</html>

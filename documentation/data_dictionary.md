@@ -1,6 +1,6 @@
 # Dicionário de dados
 
-Dados 100% fictícios. Banco PostgreSQL `friomax`; nomes de tabelas e colunas idênticos nos CSVs (`data/`), no SQL, no Python e no Power BI.
+Dados 100% fictícios. Banco PostgreSQL `friomax`; nomes de tabelas e colunas idênticos nos CSVs (`data/`), no SQL e no Python.
 
 ## Dimensões
 
@@ -54,7 +54,7 @@ Dados 100% fictícios. Banco PostgreSQL `friomax`; nomes de tabelas e colunas id
 | `classificacao_python.csv` | produto × loja | réplica da classificação, só para conferência com o SQL |
 | `cenarios_simulacao.csv` | produto × loja | cenário desenhado na simulação (só para conferência) |
 
-## Views (conectar o Power BI a estas)
+## Views (consumidas pelo snapshot do Streamlit e pelo dashboard HTML)
 | View | Grão | Uso |
 |---|---|---|
 | `vw_param` | 1 linha | parâmetros |

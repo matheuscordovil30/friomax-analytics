@@ -10,7 +10,7 @@ flowchart LR
     E --> F
     F --> G[(PostgreSQL<br/>tabelas dim_* / fato_* / prev_*)]
     G --> H[[Views analíticas<br/>classificação · lotes · reposição · KPIs]]
-    H --> I[Power BI Desktop<br/>dashboard principal 5 páginas]
+    H --> K[export_snapshot.py] --> L[(dashboard_snapshot.json)] --> I[Streamlit + Plotly<br/>dashboard principal 6 abas]
     H --> J[build_html_dashboard.py<br/>HTML complementar]
 ```
 
@@ -18,15 +18,15 @@ flowchart LR
 | Decisão | Motivo |
 |---|---|
 | Simulação **dia a dia** em vez de números aleatórios | Garante por construção que estoque = compras − vendas − perdas em cada lote. |
-| Previsão e FEFO em **Python**; classificação, risco agregado e recomendações em **SQL** | O FEFO diário é mais claro em Python; as regras de negócio em views ficam auditáveis e alimentam o Power BI diretamente. |
+| Previsão e FEFO em **Python**; classificação, risco agregado e recomendações em **SQL** | O FEFO diário é mais claro em Python; as regras de negócio em views ficam auditáveis e são a única fonte dos indicadores exibidos. |
 | Classificação **duplicada** em pandas (só conferência) | Prova cruzada: view SQL × Python deram 0 divergências. |
 | Parâmetros em `param_regras` | Limites de negócio ajustáveis sem editar a view. |
-| Power BI em modo **Importar** | Mais simples e rápido para o volume (≈ 78 mil vendas); atualizar com 1 clique. |
-| HTML complementar em arquivo único, sem CDN | Abre offline; não substitui o Power BI. |
-| Sem ferramentas pagas | PostgreSQL, Python, pandas, numpy, psycopg2 e Power BI Desktop (gratuito). |
+| Streamlit lê um **snapshot JSON** das views | Publicação gratuita no Streamlit Community Cloud sem expor banco de dados; nenhum indicador é recalculado no app. |
+| HTML complementar em arquivo único, sem CDN | Abre offline; complementa o app Streamlit. |
+| Sem ferramentas pagas | PostgreSQL, Python, pandas, numpy, psycopg2, Streamlit e Plotly. |
 
 ## Camadas
-1. **Dados brutos simulados** (`data/*.csv`) → 2. **Banco** (`database/create_tables.sql`, carga) → 3. **Inteligência** (`demand_forecast.py` + views) → 4. **Consumo** (Power BI / HTML).
+1. **Dados brutos simulados** (`data/*.csv`) → 2. **Banco** (`database/create_tables.sql`, carga) → 3. **Inteligência** (`demand_forecast.py` + views) → 4. **Consumo** (Streamlit / HTML).
 
 ## Modelo de dados (estrela)
 ```mermaid

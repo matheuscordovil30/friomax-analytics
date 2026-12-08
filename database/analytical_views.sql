@@ -1,4 +1,4 @@
--- FRIOMAX DISTRIBUIDORA - Views analíticas (conectar o Power BI a estas views). Dados SIMULADOS.
+-- FRIOMAX DISTRIBUIDORA - Views analíticas (consumidas pelo export_snapshot.py / Streamlit e pelo dashboard HTML). Dados SIMULADOS.
 -- Ordem de precedência da classificação: SEM GIRO > CRÍTICO > REPOSIÇÃO > ATENÇÃO > SAUDÁVEL
 -- (regras e limites em param_regras; detalhes em documentation/business_rules.md)
 

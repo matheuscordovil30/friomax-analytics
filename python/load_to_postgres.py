@@ -42,7 +42,7 @@ def main():
         print(f"{tabela:22s} {cur.fetchone()[0]:>8,} linhas")
     cur.execute((ROOT / "database" / "analytical_views.sql").read_text(encoding="utf-8"))
     con.commit()
-    print("Views criadas. Banco pronto para o Power BI.")
+    print("Views criadas. Banco pronto para as consultas e o export do snapshot.")
     con.close()
 
 

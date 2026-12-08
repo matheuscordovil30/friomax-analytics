@@ -1,6 +1,6 @@
 # Guia de execução (passo a passo)
 
-Pré-requisitos: **Python 3.10+**, **PostgreSQL 14+** (gratuito), **Power BI Desktop** (gratuito, Windows).
+Pré-requisitos: **Python 3.10+**, **PostgreSQL 14+** (gratuito) (gratuito). Para apenas rodar o app Streamlit, basta Python.
 Os CSVs já vêm no repositório — os passos 2–3 são opcionais se você só quiser carregar o banco.
 
 ## 1. Preparar o ambiente
@@ -42,7 +42,7 @@ psql -d friomax -f database/analysis_queries.sql
 (ou abra o arquivo no pgAdmin e execute cada bloco numerado).
 
 ## 6. Dashboard
-- **Power BI (principal):** siga `powerbi/dashboard_guide.md` (+ `medidas_dax.md` e `friomax_theme.json`).
+- **Streamlit (principal):** `python python/export_snapshot.py` e depois `streamlit run streamlit_app.py`.
 - **HTML complementar:** `python python/build_html_dashboard.py` e abra `html/friomax_dashboard.html` no navegador.
 
 ## 7. Conferência rápida (resultados esperados com SEED=42)
@@ -57,5 +57,4 @@ SELECT * FROM vw_kpis_executivos;
 | `psycopg2.OperationalError: password authentication failed` | Ajuste `PGPASSWORD` no `.env`. |
 | `database "friomax" does not exist` | Rode `CREATE DATABASE friomax;` antes do passo 4. |
 | `\copy` não acha os CSVs | Rode o `psql` a partir da **raiz** do projeto. |
-| Power BI pede driver | Instale o Npgsql indicado pela própria mensagem do Power BI. |
 | Números diferentes dos documentos | Se regenerou os dados com outra versão de NumPy/seed, os valores mudam levemente; os cálculos continuam consistentes. |

@@ -11,12 +11,6 @@ venv/
 .ipynb_checkpoints/
 .pytest_cache/
 
-# Power BI (o .pbix pode ser versionado; ignore caches e backups)
-.pbi/
-*.pbix.bak
-*.pbit.bak
-**/localSettings.json
-**/cache.abf
 
 # Arquivos temporarios / sistema
 *.tmp

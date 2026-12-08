@@ -1,6 +1,6 @@
 """
 Gera html/friomax_dashboard.html (dashboard COMPLEMENTAR, arquivo único, funciona offline) a partir das
-views do PostgreSQL. O dashboard principal é o do Power BI; este é uma versão leve para navegador.
+views do PostgreSQL. Versão leve, em arquivo único, para navegador (complementa o app Streamlit).
 Dados 100% fictícios.
 
 Uso:  python python/build_html_dashboard.py     (após python/load_to_postgres.py; usa o mesmo .env)
