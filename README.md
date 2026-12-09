@@ -169,5 +169,5 @@ A classificação das views SQL foi comparada com uma réplica em Python: **0 di
 - Vendas em ruptura censuram a demanda real; prazo de reposição e custos constantes; sem transferência entre lojas.
 
 ## Créditos e aviso
-Projeto de portfólio desenvolvido para fins educacionais e de demonstração, com apoio do Claude (Anthropic) na construção do código e da documentação.
+Projeto de portfólio desenvolvido para fins educacionais e de demonstração.
 **Aviso:** empresa, marcas, produtos, preços, vendas e estoques são **fictícios**; qualquer semelhança com a realidade é coincidência. Licença MIT.
