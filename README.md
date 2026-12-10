@@ -12,6 +12,7 @@
 | 🔗 Link | |
 |---|---|
 | **Dashboard online (Streamlit)** | https://friomax-analytics-knvrmjf94tqby5npl7nc8z.streamlit.app/ |
+| **Resumo executivo (GitHub Pages)** | https://matheuscordovil30.github.io/friomax-analytics/resumo-executivo/ |
 | **Página de apresentação (GitHub Pages)** | https://matheuscordovil30.github.io/friomax-analytics/ |
 
 ## Sumário
@@ -126,9 +127,10 @@ friomax-analytics/
 │                      dashboard_snapshot.json (saída das views SQL usada pelo Streamlit)
 ├── database/          create_tables.sql · load_data.sql · analytical_views.sql · analysis_queries.sql
 ├── python/            generate_dataset.py · data_validation.py · demand_forecast.py · load_to_postgres.py
-│                      export_snapshot.py · build_html_dashboard.py · dashboard_template.html
+│                      export_snapshot.py · export_executive_summary.py · build_html_dashboard.py · dashboard_template.html
 ├── html/              friomax_dashboard.html (dashboard complementar offline)
-├── docs/              página de apresentação — GitHub Pages (index.html · style.css · script.js · img/)
+├── docs/              GitHub Pages: apresentação (index.html) · resumo-executivo/ · data/resumo_executivo.json
+├── .github/workflows/ resumo-executivo.yml (regenera o JSON do resumo executivo)
 └── documentation/     business_rules · data_dictionary · methodology · business_insights · architecture
                        execution_guide · project_presentation · delivery_checklist · screenshots/
 ```
@@ -156,7 +158,9 @@ python python/load_to_postgres.py          # tabelas + carga + views
 psql -d friomax -f database/analysis_queries.sql
 python python/export_snapshot.py           # snapshot das views para o Streamlit
 python python/build_html_dashboard.py      # (opcional) HTML complementar
+python python/export_executive_summary.py  # JSON do resumo executivo (também roda no GitHub Actions)
 ```
+Resumo executivo, prioridades de ação e regras financeiras: [`documentation/executive_summary.md`](documentation/executive_summary.md).
 Guia completo e solução de problemas: [`documentation/execution_guide.md`](documentation/execution_guide.md).
 
 ## 12. Validação
@@ -166,7 +170,8 @@ A classificação das views SQL foi comparada com uma réplica em Python: **0 di
 ## 13. Limitações e premissas
 - **Dados simulados**; cenários de excesso, vencimento, ruptura e sem giro foram desenhados intencionalmente.
 - Previsão simples, **sem backtest** e sem promoções/feriados móveis.
-- Vendas em ruptura censuram a demanda real; prazo de reposição e custos constantes; sem transferência entre lojas.
+- Vendas em ruptura censuram a demanda real; prazo de reposição e custos constantes.
+- Transferências entre lojas são apenas sugeridas no resumo executivo (sem custo de frete no dataset); receita não realizada ≠ lucro perdido.
 
 ## Créditos e aviso
 Projeto de portfólio desenvolvido para fins educacionais e de demonstração.

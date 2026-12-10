@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FRIOMAX ANALYTICS — Resumo Executivo</title>
+<meta name="description" content="Resumo executivo de estoque, risco de vencimento, reposição e prioridades de ação. Empresa e dados fictícios.">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="../"><span>❄</span> FRIOMAX <b>ANALYTICS</b></a>
+    <nav>
+      <a href="#indicadores">Indicadores</a><a href="#listas">Listas</a><a href="#prioridades">Prioridades</a>
+      <a href="../">Portfólio</a>
+      <a class="cta" id="lnk-streamlit" href="https://friomax-analytics-knvrmjf94tqby5npl7nc8z.streamlit.app/" target="_blank" rel="noopener">Dashboard completo ↗</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Resumo executivo · apoio à decisão</p>
+    <h1>Estoque, validade e reposição em uma página</h1>
+    <p class="meta" id="meta">Carregando dados…</p>
+    <p class="notice"><b>Empresa e dados fictícios.</b> FRIOMAX é uma rede simulada para portfólio. As recomendações são
+      <b>sugestões baseadas nos dados</b>, não ações executadas.</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="filters" role="search">
+    <label>Loja <select id="f-loja"><option value="">Todas</option></select></label>
+    <label>Categoria <select id="f-cat"><option value="">Todas</option></select></label>
+    <label class="grow">Buscar produto <input id="f-busca" type="search" placeholder="Ex.: salmão, queijo, FMX-CAR…"></label>
+    <button id="f-limpar" type="button">Limpar</button>
+  </div>
+
+  <section id="indicadores">
+    <h2>Indicadores gerais</h2>
+    <div class="kpis" id="kpis"></div>
+    <p class="hint" id="kpi-nota"></p>
+  </section>
+
+  <section id="listas">
+    <h2>Situação dos produtos</h2>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="saudaveis" class="on">Saudáveis <span id="n-saudaveis"></span></button>
+      <button role="tab" data-tab="reposicao">Para reposição <span id="n-reposicao"></span></button>
+      <button role="tab" data-tab="criticos">Críticos <span id="n-criticos"></span></button>
+    </div>
+    <p class="hint" id="tab-desc"></p>
+    <div class="table-wrap"><table id="tabela"></table></div>
+    <p class="hint">Clique em uma linha para ver o detalhamento (lotes FEFO, demanda e recomendação).</p>
+  </section>
+
+  <section id="prioridades">
+    <h2>Prioridades de ação</h2>
+    <p class="hint">Sugestões derivadas dos indicadores calculados em Python/SQL. Cada item ou lote aparece uma única vez em
+      cada bloco; valores de blocos diferentes <b>não devem ser somados</b> (excedente e risco de vencimento se sobrepõem).</p>
+    <div id="prio"></div>
+  </section>
+
+  <section id="limitacoes">
+    <h2>Metodologia e limitações</h2>
+    <ul id="lim"></ul>
+    <div class="defs">
+      <div><b>Perda potencial por vencimento</b> = unidades sem previsão de venda até a validade (FEFO) × custo unitário do lote.</div>
+      <div><b>Receita potencial não realizada</b> = demanda não atendida × preço de venda. É faturamento, <u>não</u> lucro perdido.</div>
+      <div><b>Reposição</b> = demanda prevista (prazo de reposição + cobertura-alvo) + estoque mínimo − estoque − entradas em trânsito.</div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <p>FRIOMAX ANALYTICS · projeto de portfólio · empresa, marcas, produtos e dados <b>fictícios</b> ·
+    <a href="https://github.com/matheuscordovil30/friomax-analytics" target="_blank" rel="noopener">código no GitHub</a> ·
+    <a href="https://friomax-analytics-knvrmjf94tqby5npl7nc8z.streamlit.app/" target="_blank" rel="noopener">dashboard Streamlit</a></p>
+</footer>
+
+<aside id="det" class="drawer" hidden aria-modal="true" role="dialog">
+  <div class="panel"><button class="close" aria-label="Fechar">✕</button><div id="det-body"></div></div>
+</aside>
+<script src="app.js"></script>
+</body>
+</html>

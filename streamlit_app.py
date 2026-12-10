@@ -105,6 +105,8 @@ if sem_filtro:
     else:
         st.sidebar.success("KPIs conferidos com vw_kpis_executivos ✔")
 st.sidebar.markdown("---")
+st.sidebar.markdown("📄 [Resumo executivo (GitHub Pages)](https://matheuscordovil30.github.io/friomax-analytics/resumo-executivo/)  \n"
+                    "🌐 [Apresentação do projeto](https://matheuscordovil30.github.io/friomax-analytics/)")
 st.sidebar.caption("Empresa e dados 100% fictícios, gerados por simulação para portfólio.")
 
 if R.empty:

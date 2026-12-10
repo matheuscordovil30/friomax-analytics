@@ -63,7 +63,7 @@ ul.facts li:before{content:"▸";position:absolute;left:4px;color:var(--blue)}
 .viewer figcaption{padding:12px 16px;background:var(--light);color:var(--muted);font-size:.92rem}
 .steps{padding-left:22px}.steps li{margin:8px 0}
 .center{text-align:center}
-.link-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:10px}
+.link-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:10px}
 .lcard{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:22px;color:#fff;text-decoration:none}
 .lcard b{display:block;font-size:1.1rem}.lcard span{font-size:.9rem;color:#BFD6F0}
 .lcard:hover{background:rgba(255,255,255,.16)}
